@@ -1,0 +1,15 @@
+/* pages.css – small extras for login, HR and admin pages (builds on app.css) */
+.top { display:flex; align-items:center; gap:12px; padding:14px 22px; border-bottom:1px solid var(--ln); background:var(--sf); position:sticky; top:0; z-index:10; }
+.top .lg { font:800 20px var(--h); }
+.top .sp { flex:1; }
+.page { max-width:1040px; margin:0 auto; padding:24px 22px 60px; }
+.page h2 { font-size:24px; margin:30px 0 12px; }
+.row { cursor:pointer; }
+.row:hover { background:var(--soft); }
+.copy { display:flex; gap:8px; }
+.copy input { flex:1; }
+.empty { color:var(--mut); padding:14px 4px; }
+video { width:100%; max-height:60vh; border-radius:14px; background:#000; transform:scaleX(-1); object-fit:cover; }
+img.prev { width:110px; height:auto; border-radius:12px; }
+.bar { height:10px; border-radius:6px; background:var(--br); min-width:2px; }
+.who { display:flex; gap:14px; align-items:center; }

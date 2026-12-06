@@ -1,0 +1,402 @@
+/* =========================================================
+   TALLYHOUR APP – app.css
+   Styles for the app screens (login, worker, admin).
+   TIP: change --br below to change the main colour.
+   ========================================================= */
+
+:root {
+  --bg:#F3F6FB;
+  --sf:#fff;
+  --ink:#0E1A33;
+  --mut:#55627D;
+  --ln:#D9E1EF;
+  --br:#2548E8;
+  --bi:#fff;
+  --soft:#E3E9FD;
+  --am:#FFB020;
+  --ai:#2A1B00;
+  --ok:#14935B;
+  --bad:#D6364B;
+  --h:"Trebuchet MS",system-ui,sans-serif;
+  --b:system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0B1226;
+    --sf:#121C38;
+    --ink:#EAF0FF;
+    --mut:#9AA8C7;
+    --ln:#243256;
+    --br:#6F8BFF;
+    --bi:#0B1226;
+    --soft:#1A2750;
+    --ok:#3DD598;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:#0B1226;
+  --sf:#121C38;
+  --ink:#EAF0FF;
+  --mut:#9AA8C7;
+  --ln:#243256;
+  --br:#6F8BFF;
+  --bi:#0B1226;
+  --soft:#1A2750;
+  --ok:#3DD598;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html,body {
+  margin:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.5 var(--b);
+}
+
+h1,h2,h3 {
+  font-family:var(--h);
+  margin:0;
+  letter-spacing:-.01em;
+}
+
+button,input,select {
+  font:inherit;
+  color:inherit;
+}
+
+:focus-visible {
+  outline:3px solid var(--am);
+  outline-offset:2px;
+}
+
+.btn {
+  border:0;
+  border-radius:12px;
+  padding:12px 18px;
+  font-weight:600;
+  cursor:pointer;
+  background:var(--br);
+  color:var(--bi);
+}
+
+.btn.alt {
+  background:transparent;
+  box-shadow:inset 0 0 0 1.5px var(--ln);
+}
+
+.btn.sm {
+  padding:7px 12px;
+  font-size:14px;
+}
+
+.card {
+  background:var(--sf);
+  border:1px solid var(--ln);
+  border-radius:18px;
+  padding:20px;
+}
+
+.mut {
+  color:var(--mut);
+}
+
+label {
+  display:block;
+  font-size:14px;
+  margin:14px 0 6px;
+  font-weight:600;
+}
+
+input,select {
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--ln);
+  background:var(--bg);
+}
+
+.hide {
+  display:none!important;
+}
+
+/* login */
+
+#login {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+#login .card {
+  width:100%;
+  max-width:400px;
+}
+
+#login h1 {
+  font-size:30px;
+  margin-bottom:6px;
+}
+
+#login .btn {
+  width:100%;
+  margin-top:20px;
+}
+
+.role {
+  display:flex;
+  gap:8px;
+  margin-top:6px;
+}
+
+.role button {
+  flex:1;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--ln);
+  background:transparent;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.role button[aria-pressed="true"] {
+  background:var(--soft);
+  border-color:var(--br);
+  color:var(--br);
+}
+
+/* shell */
+
+.shell {
+  display:grid;
+  grid-template-columns:220px 1fr;
+  min-height:100vh;
+}
+
+aside {
+  border-right:1px solid var(--ln);
+  padding:20px 14px;
+  background:var(--sf);
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+
+aside .lg {
+  font:800 20px var(--h);
+  padding:0 10px 18px;
+}
+
+aside button.nv {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:11px 12px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  cursor:pointer;
+  font-weight:500;
+  margin-bottom:4px;
+}
+
+aside button.nv[aria-current="page"] {
+  background:var(--soft);
+  color:var(--br);
+  font-weight:700;
+}
+
+aside .out {
+  margin-top:20px;
+}
+
+main {
+  padding:26px;
+  max-width:1000px;
+  width:100%;
+}
+
+main h2 {
+  font-size:28px;
+  margin-bottom:18px;
+}
+
+.view {
+  display:none;
+}
+
+.view.on {
+  display:block;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.stat b {
+  display:block;
+  font:800 34px var(--h);
+  font-variant-numeric:tabular-nums;
+}
+
+.scroll {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-variant-numeric:tabular-nums;
+  min-width:520px;
+}
+
+th,td {
+  text-align:left;
+  padding:11px 8px;
+  border-bottom:1px solid var(--ln);
+}
+
+th {
+  font-size:13px;
+  color:var(--mut);
+  font-weight:600;
+}
+
+.tag {
+  padding:3px 10px;
+  border-radius:99px;
+  font-size:13px;
+  font-weight:600;
+  background:var(--soft);
+  color:var(--br);
+}
+
+.tag.ok {
+  background:color-mix(in srgb,var(--ok) 18%,transparent);
+  color:var(--ok);
+}
+
+.tag.am {
+  background:color-mix(in srgb,var(--am) 25%,transparent);
+  color:#8A5A00;
+}
+
+.tag.no {
+  background:color-mix(in srgb,var(--bad) 16%,transparent);
+  color:var(--bad);
+}
+
+/* clock */
+
+.big {
+  font:800 64px var(--h);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;
+}
+
+.punch {
+  width:100%;
+  padding:20px;
+  font:700 22px var(--h);
+  border:0;
+  border-radius:16px;
+  cursor:pointer;
+  background:var(--am);
+  color:var(--ai);
+  margin-top:14px;
+}
+
+.punch.on {
+  background:var(--ink);
+  color:var(--bg);
+}
+
+.chk {
+  display:grid;
+  gap:8px;
+  margin-top:14px;
+}
+
+.chk div {
+  display:flex;
+  justify-content:space-between;
+  padding:10px 12px;
+  border:1px solid var(--ln);
+  border-radius:10px;
+  font-size:15px;
+}
+
+.toast {
+  position:fixed;
+  left:50%;
+  bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:var(--bg);
+  padding:12px 18px;
+  border-radius:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+  z-index:50;
+}
+
+.toast.on {
+  opacity:1;
+}
+
+@media(max-width:760px) {
+  .shell {
+    grid-template-columns:1fr;
+    padding-bottom:70px;
+  }
+  aside {
+    position:fixed;
+    top:auto;
+    bottom:0;
+    left:0;
+    right:0;
+    height:auto;
+    z-index:20;
+    display:flex;
+    border-right:0;
+    border-top:1px solid var(--ln);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+  }
+  aside .lg,aside .out {
+    display:none;
+  }
+  aside button.nv {
+    text-align:center;
+    font-size:12.5px;
+    padding:10px 4px;
+    margin:0;
+    flex:1;
+  }
+  main {
+    padding:18px;
+  }
+  .big {
+    font-size:52px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    transition:none!important;
+  }
+}
