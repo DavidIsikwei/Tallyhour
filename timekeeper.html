@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tallyhour – Timekeeper</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="top"><span class="lg" id="site">Tallyhour</span><span class="sp"></span><span class="mut" id="who"></span><button class="btn alt sm" id="out">Sign out</button></div>
+
+<div class="page">
+  <div class="card hide" id="waiting"></div>
+
+  <div id="main" class="hide">
+    <!-- CAMERA + SCAN -->
+    <div class="card">
+      <video id="cam" playsinline muted></video>
+      <p class="mut" id="msg" style="margin:10px 0">Loading face scanner…</p>
+      <button class="btn" id="scan" style="width:100%" disabled>Scan worker’s face</button>
+    </div>
+
+    <!-- RESULT: who was recognised -->
+    <div class="card hide" id="found" style="margin-top:14px">
+      <div class="who"><img class="prev" id="fphoto" alt="Registered photo"><div><h3 id="fname"></h3><span class="mut" id="fpos"></span></div></div>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn" id="bin" style="flex:1">Sign in</button>
+        <button class="btn alt" id="bout" style="flex:1">Sign out</button>
+      </div>
+    </div>
+
+    <h2>Recent activity today</h2>
+    <div class="card scroll" id="log"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
+<script src="js/config.js"></script>
+<script src="js/face.js"></script>
+<script src="js/timekeeper.js"></script>
+</body>
+</html>

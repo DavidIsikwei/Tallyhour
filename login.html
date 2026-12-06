@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tallyhour – Sign in</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- LOGIN / ADMIN SIGN-UP (HR, admins and timekeepers sign in here) -->
+<div id="login">
+  <div class="card">
+    <h1 id="title">Welcome back</h1>
+    <p class="mut" id="sub" style="margin:0 0 6px">Sign in with your work email.</p>
+    <div class="role" id="modes">
+      <button id="m1" aria-pressed="true">Sign in</button>
+      <button id="m2" aria-pressed="false">Register as admin</button>
+    </div>
+
+    <!-- Only shown when registering as an admin -->
+    <div id="extra" class="hide">
+      <label for="fn">Your full name</label><input id="fn" autocomplete="name">
+      <div id="siteFields">
+        <label for="sn">Site name</label><input id="sn" placeholder="e.g. Lekki Site">
+        <label for="sl">Site location</label><input id="sl" placeholder="e.g. Lagos">
+      </div>
+    </div>
+
+    <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+    <label for="pw">Password (at least 8 characters)</label><input id="pw" type="password" autocomplete="current-password">
+    <button class="btn" id="go">Sign in</button>
+    <p style="font-size:14px;margin:14px 0 0"><a href="index.html">← Back to website</a></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

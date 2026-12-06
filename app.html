@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tallyhour App</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="login">
+  <div class="card">
+    <h1>Welcome back</h1>
+    <p class="mut" style="margin:0 0 6px">Sign in to clock in or manage your team.</p>
+    <label for="em">Email</label><input id="em" type="email" placeholder="you@company.com" autocomplete="email">
+    <label for="pw">Password</label><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <label>Sign in as</label>
+    <div class="role"><button id="r1" aria-pressed="true">Worker</button><button id="r2" aria-pressed="false">Admin</button></div>
+    <button class="btn" id="go">Sign in</button>
+    <p class="mut" style="font-size:14px;margin:14px 0 0">Demo only: any email and password will work.</p>
+    <p style="font-size:14px;margin:10px 0 0"><a href="index.html">← Back to website</a></p>
+  </div>
+</div>
+
+<!-- ========== APP SHELL (menu + screens) ========== -->
+<div class="shell hide" id="app">
+  <aside id="nav"></aside>
+  <main>
+    <!-- WORKER: Clock screen -->
+    <section class="view" id="v-clock">
+      <h2>Clock</h2>
+      <div class="card">
+        <div class="mut" id="dt"></div>
+        <div class="big" id="tm">00:00:00</div>
+        <div class="mut" id="st">You’re clocked out.</div>
+        <button class="punch" id="pn">Clock in</button>
+        <div class="chk">
+          <div><span>Location</span><span class="tag ok">Inside Main site</span></div>
+          <div><span>Face check</span><span class="tag">Ready</span></div>
+          <div><span>Project</span>
+            <select id="pj" style="width:auto;padding:4px 8px"><option>Site A</option><option>Site B</option><option>Office</option></select></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn alt" id="bk" disabled>Start break</button>
+          <button class="btn alt" id="nt">Add note</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worker: timesheet -->
+    <section class="view" id="v-ts">
+      <h2>My timesheet</h2>
+      <div class="card scroll"><table>
+        <tr><th>Date</th><th>In</th><th>Out</th><th>Break</th><th>Total</th><th>Status</th></tr>
+        <tr><td>Mon 23 Nov</td><td>08:02</td><td>17:05</td><td>45m</td><td>8h 18m</td><td><span class="tag ok">Approved</span></td></tr>
+        <tr><td>Tue 24 Nov</td><td>07:55</td><td>17:00</td><td>60m</td><td>8h 05m</td><td><span class="tag ok">Approved</span></td></tr>
+        <tr><td>Wed 25 Nov</td><td>08:10</td><td>18:20</td><td>45m</td><td>9h 25m</td><td><span class="tag am">Pending</span></td></tr>
+        <tr><td>Thu 26 Nov</td><td>08:00</td><td>17:02</td><td>60m</td><td>8h 02m</td><td><span class="tag am">Pending</span></td></tr>
+      </table></div>
+    </section>
+
+    <!-- Worker: leave -->
+    <section class="view" id="v-lv">
+      <h2>Time off</h2>
+      <div class="grid"><div class="card stat"><span class="mut">Leave left</span><b>12 days</b></div><div class="card stat"><span class="mut">Used this year</span><b>8 days</b></div></div>
+      <div class="card">
+        <h3 style="font-size:20px">Request leave</h3>
+        <label for="lt">Type</label><select id="lt"><option>Annual leave</option><option>Sick leave</option><option>Unpaid leave</option></select>
+        <label for="ld">From</label><input id="ld" type="date">
+        <label for="le">To</label><input id="le" type="date">
+        <button class="btn" style="margin-top:16px" id="lr">Send request</button>
+      </div>
+    </section>
+
+    <!-- Admin: dashboard -->
+    <section class="view" id="v-db">
+      <h2>Dashboard</h2>
+      <div class="grid">
+        <div class="card stat"><span class="mut">Clocked in now</span><b>18</b></div>
+        <div class="card stat"><span class="mut">On break</span><b>3</b></div>
+        <div class="card stat"><span class="mut">Absent</span><b>2</b></div>
+        <div class="card stat"><span class="mut">Overtime this week</span><b>26h</b></div>
+      </div>
+      <div class="card scroll"><h3 style="font-size:20px;margin-bottom:8px">Live attendance</h3><table>
+        <tr><th>Name</th><th>Site</th><th>Since</th><th>Status</th></tr>
+        <tr><td>Amara O.</td><td>Site A</td><td>08:02</td><td><span class="tag ok">Working</span></td></tr>
+        <tr><td>Tunde B.</td><td>Site B</td><td>07:48</td><td><span class="tag am">On break</span></td></tr>
+        <tr><td>Kemi N.</td><td>Office</td><td>—</td><td><span class="tag no">Absent</span></td></tr>
+        <tr><td>Segun A.</td><td>Site A</td><td>08:15</td><td><span class="tag ok">Working</span></td></tr>
+      </table></div>
+    </section>
+
+    <!-- Admin: approvals -->
+    <section class="view" id="v-ap">
+      <h2>Timesheet approvals</h2>
+      <div class="card scroll"><table id="apt">
+        <tr><th>Name</th><th>Week</th><th>Hours</th><th>Overtime</th><th></th></tr>
+        <tr><td>Amara O.</td><td>23–29 Nov</td><td>42h 10m</td><td>2h 10m</td><td><button class="btn sm">Approve</button></td></tr>
+        <tr><td>Tunde B.</td><td>23–29 Nov</td><td>40h 00m</td><td>0h</td><td><button class="btn sm">Approve</button></td></tr>
+        <tr><td>Segun A.</td><td>23–29 Nov</td><td>46h 30m</td><td>6h 30m</td><td><button class="btn sm">Approve</button></td></tr>
+      </table></div>
+    </section>
+
+    <!-- Admin: people -->
+    <section class="view" id="v-pp">
+      <h2>People and sites</h2>
+      <div class="card scroll"><table>
+        <tr><th>Name</th><th>Role</th><th>Site</th><th>Face enrolled</th></tr>
+        <tr><td>Amara O.</td><td>Foreman</td><td>Site A</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Tunde B.</td><td>Electrician</td><td>Site B</td><td><span class="tag ok">Yes</span></td></tr>
+        <tr><td>Kemi N.</td><td>Accountant</td><td>Office</td><td><span class="tag no">No</span></td></tr>
+      </table>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" data-t="Invite link copied">Invite people</button><button class="btn alt" data-t="Site form opens in step 2">Add site</button></div></div>
+    </section>
+
+    <!-- Admin: reports -->
+    <section class="view" id="v-rp">
+      <h2>Reports</h2>
+      <div class="card">
+        <label for="rt">Report</label><select id="rt"><option>Hours by person</option><option>Hours by project</option><option>Overtime</option><option>Late arrivals</option><option>Leave balances</option></select>
+        <label for="rr">Range</label><select id="rr"><option>This week</option><option>Last week</option><option>This month</option></select>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" data-t="Report preview opens in step 5">View</button><button class="btn alt" data-t="Excel export comes in step 5">Export to Excel</button></div>
+      </div>
+    </section>
+  </div>
+</main></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- JavaScript: edit js/app.js -->
+<script src="js/app.js"></script>
+</body>
+</html>

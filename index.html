@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tallyhour – Free time tracking and attendance for teams</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- ========== NAVIGATION BAR ========== -->
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Tallyhour</a>
+  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <span class="sp"></span>
+  <a class="btn alt" href="login.html">Log in</a>
+  <a class="btn" href="login.html">Get started free</a>
+</div></nav>
+
+<!-- ========== HERO (top of page) ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Track time and attendance. Free for every team.</h1>
+    <p class="lead">Your people clock in from a phone, tablet or shared kiosk. You get accurate timesheets, live attendance and payroll-ready reports without chasing anyone.</p>
+    <div class="cta"><a class="btn" href="login.html">Start free</a><a class="btn alt" href="#how">See how it works</a></div>
+    <small>Unlimited users on the free plan. No credit card needed.</small>
+  </div>
+  <div class="clock" aria-label="Live clock-in demo">
+    <div class="top"><span id="date">Today</span><span>Main site, Lagos</span></div>
+    <div class="time" id="now">00:00:00</div>
+    <div class="state" id="state">You’re clocked out. Try it below.</div>
+    <button class="punch" id="punch">Clock in</button>
+    <div class="row2"><button id="brk" disabled>Start break</button><button id="note">Add note</button></div>
+    <ul class="team" id="team">
+      <li><span class="av">AO</span>Amara O.<span class="st"><span class="dot in"></span>In since 08:02</span></li>
+      <li><span class="av">TB</span>Tunde B.<span class="st"><span class="dot br"></span>On break</span></li>
+      <li><span class="av">KN</span>Kemi N.<span class="st"><span class="dot"></span>Off today</span></li>
+    </ul>
+  </div>
+</div></header>
+
+<!-- ========== TRUSTED-BY STRIP ========== -->
+<div class="strip"><div class="wrap"><span class="t">Used by crews, shops and offices</span><span>Northgate Build</span><span>Fresh&amp;Co</span><span>Kite Logistics</span><span>Aurum Clinics</span></div></div>
+
+<!-- ========== FEATURES (tabs) ========== -->
+<section id="features"><div class="wrap">
+  <div class="sec-h"><h2>Everything attendance needs, in one place</h2><p>Pick how your team clocks in, then let the hours add up on their own.</p></div>
+  <div class="tabs">
+    <div class="tablist" role="tablist" aria-label="Features">
+      <button class="tab" role="tab" aria-selected="true" data-p="0"><b>Face recognition</b><span>Stop buddy punching</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-p="1"><b>GPS and geofencing</b><span>Clock in only on site</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-p="2"><b>Timesheets</b><span>Hours by person, project, week</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-p="3"><b>Kiosk mode</b><span>One shared tablet at the door</span></button>
+    </div>
+    <div>
+      <div class="panel" role="tabpanel" id="p0">
+        <h3>Each clock-in is checked against a face</h3>
+        <p>Workers take a quick selfie when they clock in. Tallyhour matches it to their profile and flags anything that looks wrong.</p>
+        <div class="mock face"><div class="faceb"></div><div><b>Match found: Amara O.</b><br><span style="color:var(--muted)">Clocked in 08:02 · Confidence 98%</span></div></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p1" hidden>
+        <h3>Draw a boundary around each job site</h3>
+        <p>Set a radius on the map. Workers can clock in only when they’re inside it, and you see where every entry came from.</p>
+        <div class="map" aria-hidden="true"><i></i><b></b></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" hidden>
+        <h3>Timesheets that fill themselves in</h3>
+        <p>Review, approve and export hours with overtime and breaks already calculated.</p>
+        <div class="mock scroll"><table><tr><th>Name</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Total</th></tr>
+          <tr><td>Amara O.</td><td>8h 05m</td><td>7h 50m</td><td>8h 10m</td><td>24h 05m</td></tr>
+          <tr><td>Tunde B.</td><td>7h 40m</td><td>8h 00m</td><td>9h 15m</td><td>24h 55m</td></tr>
+          <tr><td>Kemi N.</td><td>6h 30m</td><td>—</td><td>8h 00m</td><td>14h 30m</td></tr></table></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" hidden>
+        <h3>One tablet, the whole team</h3>
+        <p>Mount a tablet at the entrance. People tap their name, look at the camera and they’re in. It works with no personal phones needed.</p>
+        <div class="mock"><b>Who’s clocking in?</b><div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><span class="av">AO</span><span class="av">TB</span><span class="av">KN</span><span class="av">+12</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section id="how" style="padding-top:20px"><div class="wrap">
+  <div class="sec-h"><h2>Set up in an afternoon</h2></div>
+  <div class="steps">
+    <div><h3>Add your team</h3><p>Invite people by link or import a spreadsheet. Group them by site or project.</p></div>
+    <div><h3>Choose how they clock in</h3><p>Phone, kiosk or web. Turn on face checks and geofences where you need them.</p></div>
+    <div><h3>Approve and export</h3><p>Review timesheets once a week, then send hours to payroll as a file or report.</p></div>
+  </div>
+</div></section>
+
+<!-- ========== STATS BAND ========== -->
+<div class="band"><div class="wrap" style="padding-top:56px;padding-bottom:56px">
+  <div><h3>Unlimited</h3><p>users on the free plan</p></div>
+  <div><h3>2 min</h3><p>to clock in your first worker</p></div>
+  <div><h3>30+</h3><p>report and export options</p></div>
+</div></div>
+
+<!-- ========== PRICING ========== -->
+<section id="pricing"><div class="wrap">
+  <div class="sec-h"><h2>Pricing that starts at zero</h2><p>Upgrade when you need more control, not before.</p></div>
+  <div class="toggle" role="group" aria-label="Billing period"><button id="mo" aria-pressed="true">Monthly</button><button id="yr" aria-pressed="false">Yearly (save 20%)</button></div>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="price">$0<small> forever</small></div><ul><li>Unlimited users</li><li>Mobile and web clock-in</li><li>Basic timesheets</li></ul><a class="btn alt" href="#top">Start free</a></div>
+    <div class="plan pop"><h3>Premium</h3><div class="price"><span class="p" data-m="2.99" data-y="2.39">$2.99</span><small> /user/mo</small></div><ul><li>Everything in Free</li><li>GPS and geofencing</li><li>Overtime and break rules</li></ul><a class="btn" href="#top">Try Premium</a></div>
+    <div class="plan"><h3>Ultimate</h3><div class="price"><span class="p" data-m="5.99" data-y="4.79">$5.99</span><small> /user/mo</small></div><ul><li>Everything in Premium</li><li>Face recognition</li><li>Kiosk mode</li></ul><a class="btn alt" href="#top">Try Ultimate</a></div>
+    <div class="plan"><h3>Enterprise</h3><div class="price">Custom</div><ul><li>Single sign-on</li><li>Dedicated support</li><li>Custom integrations</li></ul><a class="btn alt" href="#top">Talk to sales</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="quotes">
+    <blockquote>“We stopped arguing about hours. Everyone can see their own timesheet.”<cite>Ngozi A., site manager</cite></blockquote>
+    <blockquote>“Payroll used to take two days. Now it’s one export.”<cite>Daniel K., operations lead</cite></blockquote>
+    <blockquote>“The geofence alone paid for the upgrade in a month.”<cite>Sade M., franchise owner</cite></blockquote>
+  </div>
+</div></section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>Questions, answered</h2></div>
+  <details><summary>Is the free plan really free?</summary><p>Yes. You can add as many people as you like and track time on any device without paying.</p></details>
+  <details><summary>Do workers need a smartphone?</summary><p>No. A shared tablet in kiosk mode works for teams without personal devices.</p></details>
+  <details><summary>Can I stop people clocking in from home?</summary><p>Yes. Set a geofence around each location, and entries outside it are blocked or flagged.</p></details>
+  <details><summary>How do I get hours into payroll?</summary><p>Export approved timesheets as a spreadsheet or PDF, or send them to your payroll tool.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="final"><h2>Give your team a better clock</h2><p>Create your workspace today and clock in your first worker in minutes.</p><a class="btn" href="#top">Get started free</a></div>
+</div></section>
+
+<!-- ========== FOOTER ========== -->
+<footer><div class="wrap">
+  <a class="logo" href="#top"><i></i>Tallyhour</a>
+  <div class="c"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#top">Privacy</a><a href="#top">Terms</a></div>
+  <span>© 2026 Tallyhour</span>
+</div></footer>
+
+<!-- JavaScript: edit js/main.js -->
+<script src="js/main.js"></script>
+</body>
+</html>

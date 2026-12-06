@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tallyhour – Worker registration</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<!-- WORKER REGISTRATION (opened from the admin's link, no login needed) -->
+<div id="login">
+  <div class="card">
+    <h1>Worker registration</h1>
+    <p class="mut" id="site" style="margin:0 0 6px">Checking link…</p>
+
+    <div id="form" class="hide">
+      <label for="fn">Full name</label><input id="fn" autocomplete="name">
+      <label for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel">
+      <label for="ps">Position</label><input id="ps" placeholder="e.g. Electrician">
+
+      <label>Face scan</label>
+      <video id="cam" playsinline muted class="hide"></video>
+      <div id="shot" class="who hide" style="margin-top:10px"><img class="prev" id="prev" alt="Your face photo"><span class="tag ok">Face captured</span></div>
+      <button class="btn alt" id="cap" style="width:100%;margin-top:10px">Open camera</button>
+
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px">
+        <input type="checkbox" id="ok" style="width:auto;margin-top:4px">
+        <span>I agree that my name and face scan are stored to record my attendance.</span>
+      </label>
+      <button class="btn" id="go" style="width:100%">Register</button>
+    </div>
+    <div id="done" class="hide"><h2>You’re registered</h2><p class="mut">Your admin will approve you. You can close this page.</p></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
+<script src="js/config.js"></script>
+<script src="js/face.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
