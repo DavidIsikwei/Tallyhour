@@ -31,3 +31,8 @@ STEP 3 ADDITIONS
 - database/schema.sql (already run) and database/update1.sql (run once, see instructions)
 - NOTE: phones only allow the camera on https websites. Opening files on your laptop
   (localhost / Live Server) works for testing; for phones the site must be hosted.
+
+STEP 4 UPDATE
+- Run database/update2.sql once in Supabase (adds projects to sites).
+- Light theme everywhere; HR dashboard has 3 tabs (Overview, Projects and sites, Analytics).
+- Admin/timekeeper pages show Sign in AND Sign out columns.

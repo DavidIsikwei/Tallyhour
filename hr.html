@@ -11,38 +11,52 @@
 <div class="top"><span class="lg">Tallyhour HR</span><span class="sp"></span><span class="mut" id="who"></span><button class="btn alt sm" id="out">Sign out</button></div>
 
 <div class="page">
-  <!-- OVERVIEW NUMBERS -->
-  <div class="grid" id="stats"></div>
-
-  <!-- ADMINS WAITING FOR APPROVAL -->
-  <h2>Admins waiting for approval</h2>
-  <div class="card scroll" id="pending"></div>
-
-  <!-- ALL SITES / ADMINS (click one to open it) -->
-  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-    <h2 style="flex:1">All sites</h2>
-    <button class="btn alt sm" id="expSites">Export overview</button>
+  <div class="tabs" role="tablist" id="tabs">
+    <button data-tab="ov" aria-selected="true">Overview</button>
+    <button data-tab="pr" aria-selected="false">Projects and sites</button>
+    <button data-tab="an" aria-selected="false">Analytics</button>
   </div>
-  <div class="card scroll" id="sites"></div>
 
-  <!-- REPORTS: hours and sign-ins per site for any dates -->
-  <h2>Reports</h2>
-  <div class="card">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
-      <div style="flex:1;min-width:140px"><label for="rf">From</label><input id="rf" type="date"></div>
-      <div style="flex:1;min-width:140px"><label for="rt">To</label><input id="rt" type="date"></div>
-      <button class="btn" id="run">Run report</button>
+  <!-- TAB 1: OVERVIEW -->
+  <section id="t-ov">
+    <div class="grid" id="stats"></div>
+    <h2>Admins waiting for approval</h2>
+    <div class="card scroll" id="pending"></div>
+    <h2>Projects at a glance</h2>
+    <div class="card scroll" id="glance"></div>
+  </section>
+
+  <!-- TAB 2: PROJECTS AND SITES (grouped by project) -->
+  <section id="t-pr" class="hide">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="flex:1;margin-top:0">Projects and sites</h2><button class="btn alt sm" id="expSites">Export overview</button></div>
+    <p class="mut" style="margin-top:0">Click a site to see its workers and sign-ins. Use “Change project” to move a site to another project.</p>
+    <div id="groups"></div>
+    <div id="detail"></div>
+  </section>
+
+  <!-- TAB 3: ANALYTICS -->
+  <section id="t-an" class="hide">
+    <div class="card"><div class="filters">
+      <div><label for="rf">From</label><input id="rf" type="date"></div>
+      <div><label for="rt">To</label><input id="rt" type="date"></div>
+      <div><label for="rp">Project</label><select id="rp"><option value="">All projects</option></select></div>
+      <button class="btn" id="run">Update charts</button>
       <button class="btn alt" id="expRep">Export</button>
+    </div></div>
+    <div class="charts">
+      <div class="chartbox"><h3>Sign-ins per site</h3><div class="cv"><canvas id="c1"></canvas></div></div>
+      <div class="chartbox"><h3>Hours worked per site</h3><div class="cv"><canvas id="c2"></canvas></div></div>
+      <div class="chartbox"><h3>Sign-ins per day</h3><div class="cv"><canvas id="c3"></canvas></div></div>
+      <div class="chartbox"><h3>Hours by project</h3><div class="cv"><canvas id="c4"></canvas></div></div>
     </div>
-    <div class="scroll" id="rep" style="margin-top:14px"></div>
-  </div>
-
-  <!-- DETAIL FOR THE SELECTED SITE -->
-  <div id="detail"></div>
+    <h2>Summary by site</h2>
+    <div class="card scroll" id="rep"></div>
+  </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/hr.js"></script>
 </body>

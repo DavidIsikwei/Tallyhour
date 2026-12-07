@@ -19,6 +19,7 @@
       <video id="cam" playsinline muted></video>
       <p class="mut" id="msg" style="margin:10px 0">Loading face scanner…</p>
       <button class="btn" id="scan" style="width:100%" disabled>Scan worker’s face</button>
+      <a class="btn alt" id="reg" href="#" style="display:block;text-align:center;margin-top:10px">Register a new worker</a>
     </div>
 
     <!-- RESULT: who was recognised -->
@@ -30,7 +31,7 @@
       </div>
     </div>
 
-    <h2>Recent activity today</h2>
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="flex:1">Activity today</h2><span class="tag ok" id="onsite"></span></div>
     <div class="card scroll" id="log"></div>
   </div>
 </div>
