@@ -60,3 +60,39 @@ async function fetchAll(make) {
   }
   return all;
 }
+
+// ---------------------------------------------------------
+// Turns separate "in" and "out" records into one row per visit:
+// Worker | Sign in | Sign out | Hours
+// ---------------------------------------------------------
+function buildSessions(rows) {
+  const sorted = [...rows].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+  const open = {}, out = [];
+  const mk = (r, inAt, outAt) => ({ worker_id: r.worker_id, site_id: r.site_id, name: r.workers?.full_name, inAt, outAt, tkIn: inAt ? r.profiles?.full_name : null, tkOut: outAt ? r.profiles?.full_name : null });
+  for (const r of sorted) {
+    const t = new Date(r.created_at);
+    if (r.kind === "in") {
+      if (open[r.worker_id]) out.push(open[r.worker_id]);            // earlier visit never signed out
+      open[r.worker_id] = mk(r, t, null);
+    } else if (open[r.worker_id]) {
+      const s = open[r.worker_id]; s.outAt = t; s.tkOut = r.profiles?.full_name; out.push(s); delete open[r.worker_id];
+    } else out.push(mk(r, null, t));                                  // sign-out with no sign-in
+  }
+  Object.values(open).forEach((s) => out.push(s));
+  return out.sort((a, b) => (b.inAt || b.outAt) - (a.inAt || a.outAt));
+}
+const hoursOf = (s) => (s.inAt && s.outAt ? (s.outAt - s.inAt) / 3600000 : 0);
+const fmtHrs = (h) => { const m = Math.round(h * 60); return h ? Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m" : "—"; };
+
+function sessionTable(list, showTk = true) {
+  if (!list.length) return '<div class="empty">No activity for this day.</div>';
+  return `<table><tr><th>Worker</th><th>Date</th><th>Sign in</th><th>Sign out</th><th>Hours</th>${showTk ? "<th>Timekeeper</th>" : ""}</tr>${list.map((s) => `
+    <tr><td>${esc(s.name)}</td><td>${(s.inAt || s.outAt).toLocaleDateString()}</td>
+    <td>${s.inAt ? timeOf(s.inAt) : "—"}</td>
+    <td>${s.outAt ? timeOf(s.outAt) : '<span class="tag am">Still in</span>'}</td>
+    <td>${s.inAt && s.outAt ? fmtHrs(hoursOf(s)) : "—"}</td>${showTk ? `<td>${esc(s.tkOut || s.tkIn)}</td>` : ""}</tr>`).join("")}</table>`;
+}
+const sessionRowsForCSV = (list) => list.map((s) => ({
+  Worker: s.name, Date: (s.inAt || s.outAt).toLocaleDateString(), SignIn: s.inAt ? s.inAt.toLocaleTimeString() : "",
+  SignOut: s.outAt ? s.outAt.toLocaleTimeString() : "", Hours: s.inAt && s.outAt ? hoursOf(s).toFixed(2) : "", Timekeeper: s.tkOut || s.tkIn || ""
+}));

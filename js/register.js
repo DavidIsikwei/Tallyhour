@@ -47,3 +47,7 @@ $("go").onclick = async () => {
   if (camOn) stopCamera($("cam"));
   $("form").classList.add("hide"); $("done").classList.remove("hide");
 };
+
+// Buttons on the "You're registered" screen
+$("again").onclick = () => location.reload();
+if (new URLSearchParams(location.search).get("from") === "tk") $("back").classList.remove("hide");

@@ -1,18 +1,25 @@
 // =========================================================
 // admin.js – admin dashboard for ONE site: share links, approve
-// timekeepers and workers, watch sign-ins and sign-outs live.
+// timekeepers and workers, see who signed in and out (live).
 // =========================================================
-let me, site, workers = [], att = [], tks = [];
+let me, site, workers = [], sessions = [], tks = [];
+$("day").value = new Date().toLocaleDateString("en-CA");          // today, as YYYY-MM-DD
 
 async function load() {
   try {
-    const [w, t, k] = await Promise.all([
+    const d0 = new Date($("day").value + "T00:00:00"), d1 = new Date(d0.getTime() + 86400000);
+    const [w, rows, k] = await Promise.all([
       db.from("workers").select("id,full_name,position,phone,status,created_at").eq("site_id", me.site_id).order("created_at", { ascending: false }),
-      db.from("attendance").select("id,kind,created_at,workers(full_name),profiles(full_name)").eq("site_id", me.site_id).gte("created_at", startOfToday()).order("created_at", { ascending: false }),
+      fetchAll(() => db.from("attendance").select("id,site_id,worker_id,kind,created_at,workers(full_name),profiles(full_name)").eq("site_id", me.site_id)
+        .gte("created_at", new Date(d0.getTime() - 86400000).toISOString()).lt("created_at", d1.toISOString()).order("created_at").order("id")),
       db.from("profiles").select("id,full_name,status").eq("site_id", me.site_id).eq("role", "timekeeper")
     ]);
-    if (w.error || t.error || k.error) throw (w.error || t.error || k.error);
-    workers = w.data; att = t.data; tks = k.data; render();
+    if (w.error || k.error) throw (w.error || k.error);
+    workers = w.data; tks = k.data;
+    // keep visits that start or end on the chosen day (the day before is loaded for night shifts)
+    const inDay = (t) => t && t >= d0 && t < d1;
+    sessions = buildSessions(rows).filter((s) => inDay(s.inAt) || inDay(s.outAt));
+    render();
   } catch (e) { console.error(e); toast("Could not load data"); }
 }
 
@@ -23,7 +30,9 @@ const actions = (table, id, status) => status === "pending"
 
 function render() {
   const ok = workers.filter((x) => x.status === "approved"), wait = workers.filter((x) => x.status === "pending");
-  $("stats").innerHTML = [["Approved workers", ok.length], ["Waiting approval", wait.length], ["Sign-ins today", att.filter((x) => x.kind === "in").length], ["Timekeepers", tks.filter((x) => x.status === "approved").length]]
+  $("stats").innerHTML = [["Approved workers", ok.length], ["Waiting approval", wait.length],
+    ["Signed in (this day)", sessions.filter((s) => s.inAt).length], ["Signed out (this day)", sessions.filter((s) => s.outAt).length],
+    ["On site now", sessions.filter((s) => s.inAt && !s.outAt).length], ["Timekeepers", tks.filter((x) => x.status === "approved").length]]
     .map(([l, n]) => `<div class="card stat"><span class="mut">${l}</span><b>${n}</b></div>`).join("");
 
   $("tks").innerHTML = tks.length
@@ -34,9 +43,7 @@ function render() {
     ? `<table><tr><th>Name</th><th>Position</th><th>Phone</th><th></th></tr>${wait.map((x) => `<tr><td>${esc(x.full_name)}</td><td>${esc(x.position)}</td><td>${esc(x.phone)}</td><td>${actions("workers", x.id, "pending")}</td></tr>`).join("")}</table>`
     : `<div class="empty">No one is waiting.</div>`;
 
-  $("log").innerHTML = att.length
-    ? `<table><tr><th>Time</th><th>Worker</th><th>Action</th><th>Timekeeper</th></tr>${att.map((r) => `<tr><td>${timeOf(r.created_at)}</td><td>${esc(r.workers?.full_name)}</td><td>${r.kind === "in" ? "Signed in" : "Signed out"}</td><td>${esc(r.profiles?.full_name)}</td></tr>`).join("")}</table>`
-    : `<div class="empty">No activity yet today.</div>`;
+  $("log").innerHTML = sessionTable(sessions);
 
   $("workers").innerHTML = ok.length
     ? `<table><tr><th>Name</th><th>Position</th><th>Phone</th><th></th></tr>${ok.map((x) => `<tr><td>${esc(x.full_name)}</td><td>${esc(x.position)}</td><td>${esc(x.phone)}</td><td>${actions("workers", x.id, "approved")}</td></tr>`).join("")}</table>`
@@ -53,7 +60,8 @@ document.addEventListener("click", async (e) => {
 const copyFrom = (id) => () => { $(id).select(); navigator.clipboard?.writeText($(id).value); toast("Link copied"); };
 $("copy").onclick = copyFrom("link");
 $("copy2").onclick = copyFrom("tklink");
-$("expLog").onclick = () => exportCSV(att.map((r) => ({ Time: new Date(r.created_at).toLocaleString(), Worker: r.workers?.full_name, Action: r.kind, Timekeeper: r.profiles?.full_name })), "today-signins.csv");
+$("day").onchange = load;
+$("expLog").onclick = () => exportCSV(sessionRowsForCSV(sessions), `attendance-${$("day").value}.csv`);
 $("out").onclick = signOut;
 
 (async () => {

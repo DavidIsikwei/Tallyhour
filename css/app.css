@@ -5,11 +5,12 @@
    ========================================================= */
 
 :root {
-  --bg:#F3F6FB;
+  color-scheme:light;
+  --bg:#EEF2F9;
   --sf:#fff;
   --ink:#0E1A33;
-  --mut:#55627D;
-  --ln:#D9E1EF;
+  --mut:#46536F;
+  --ln:#C5D0E4;
   --br:#2548E8;
   --bi:#fff;
   --soft:#E3E9FD;
@@ -24,31 +25,9 @@
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 
-@media (prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) {
-    --bg:#0B1226;
-    --sf:#121C38;
-    --ink:#EAF0FF;
-    --mut:#9AA8C7;
-    --ln:#243256;
-    --br:#6F8BFF;
-    --bi:#0B1226;
-    --soft:#1A2750;
-    --ok:#3DD598;
-  }
-}
 
-:root[data-theme="dark"] {
-  --bg:#0B1226;
-  --sf:#121C38;
-  --ink:#EAF0FF;
-  --mut:#9AA8C7;
-  --ln:#243256;
-  --br:#6F8BFF;
-  --bi:#0B1226;
-  --soft:#1A2750;
-  --ok:#3DD598;
-}
+
+
 
 * {
   box-sizing:border-box;
@@ -91,6 +70,7 @@ button,input,select {
 }
 
 .btn.alt {
+  color:var(--ink);
   background:transparent;
   box-shadow:inset 0 0 0 1.5px var(--ln);
 }
