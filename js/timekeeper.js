@@ -1,5 +1,6 @@
 // timekeeper.js – scan a worker's face, then sign them in or out.
 // Someone who is signed in can only be signed out, and the other way round.
+loadFaceModels().catch(() => {});   // start downloading the face models straight away
 let me, site, matcher, people = {}, lastKind = {}, lastTime = {}, current = null, face = null;
 
 async function loadToday() {
@@ -64,8 +65,18 @@ $("out").onclick = signOut;
   }
   $("reg").href = "register.html?code=" + s.register_code + "&from=tk";
   $("main").classList.remove("hide");
+  // Each step reports its own problem, so the message says what really failed
+  const step = (promise, what) => promise.catch((e) => { console.error(what, e); throw new Error(what + (e?.message ? ": " + e.message : "")); });
   try {
-    await loadFaceModels(); await startCamera($("cam")); await loadPeople(); await loadToday();
+    $("msg").textContent = "Loading the face scanner. The first time can take a minute on a slow connection…";
+    await Promise.all([
+      step(loadFaceModels(), "Could not load the face files (check your internet)"),
+      step(startCamera($("cam")), "Camera is blocked or not available. Allow camera access for this site"),
+      step(loadPeople(), "Could not load the worker list. Has the latest SQL update been run?"),
+      step(loadToday(), "Could not load today's activity")
+    ]);
+    $("msg").textContent = "Almost ready…";
+    await warmUp($("cam"));
     $("msg").textContent = "Ready. Ask the worker to look at the camera."; $("scan").disabled = false;
-  } catch (e) { console.error(e); $("msg").textContent = "Camera problem: allow camera access (needs https or localhost)."; }
+  } catch (e) { $("msg").textContent = e.message; }
 })();

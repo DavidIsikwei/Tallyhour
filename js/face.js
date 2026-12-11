@@ -5,16 +5,19 @@
 // give numbers that are close together.
 // =========================================================
 const MODEL_URL = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model/";
-let modelsReady = false;
+let modelsPromise = null;
 
-async function loadFaceModels() {
-  if (modelsReady) return;
-  await Promise.all([
-    faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
-    faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
-    faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
-  ]);
-  modelsReady = true;
+// Safe to call more than once: the models are only downloaded one time per page.
+// Pages call it as soon as they open, so the download runs while the person logs in or fills the form.
+function loadFaceModels() {
+  if (!modelsPromise) {
+    modelsPromise = Promise.all([
+      faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+      faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+      faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+    ]).catch((e) => { modelsPromise = null; throw e; });
+  }
+  return modelsPromise;
 }
 
 async function startCamera(video) {
@@ -37,4 +40,10 @@ async function readFace(video) {
   const r = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 }))
     .withFaceLandmarks().withFaceDescriptor();
   return r ? { descriptor: Array.from(r.descriptor), photo: snapshot(video) } : null;
+}
+
+// The first scan after loading is slow because the phone has to prepare the model.
+// Running one scan in the background means the first real scan is quick.
+async function warmUp(video) {
+  try { await readFace(video); } catch (e) { /* not important */ }
 }

@@ -3,6 +3,7 @@
 // Saves name, phone, position and face numbers as "pending";
 // the admin approves them afterwards.
 // =========================================================
+loadFaceModels().catch(() => {});   // start downloading the face models while the worker fills in the form
 const code = new URLSearchParams(location.search).get("code");
 let face = null, camOn = false;
 
@@ -18,7 +19,7 @@ $("cap").onclick = async () => {
   try {
     if (!camOn) {
       $("cap").textContent = "Loading face scanner…"; $("cap").disabled = true;
-      await loadFaceModels(); await startCamera($("cam"));
+      await Promise.all([loadFaceModels(), startCamera($("cam"))]);
       $("cam").classList.remove("hide"); camOn = true;
       $("cap").textContent = "Capture my face"; $("cap").disabled = false;
       return;
@@ -30,7 +31,7 @@ $("cap").onclick = async () => {
     $("prev").src = face.photo; $("shot").classList.remove("hide"); $("cap").textContent = "Capture again";
   } catch (e) {
     console.error(e); $("cap").disabled = false;
-    toast("Camera problem: allow camera access and use https or localhost.");
+    toast("Could not start the camera or face scanner: " + (e.message || e));
   }
 };
 
