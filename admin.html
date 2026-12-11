@@ -11,12 +11,14 @@
 <div class="top"><span class="lg" id="site">Tallyhour</span><span class="sp"></span><span class="mut" id="who"></span><button class="btn alt sm" id="out">Sign out</button></div>
 
 <div class="page">
-  <!-- Shown while HR has not approved this admin -->
   <div class="card hide" id="waiting"></div>
 
-  <!-- Shown once approved -->
   <div id="main" class="hide">
+    <p class="mut" id="sub" style="margin:0 0 12px"></p>
+
+    <!-- every card is clickable: it opens the list underneath -->
     <div class="grid" id="stats"></div>
+    <div class="card hide" id="drill"></div>
 
     <h2>Links to share</h2>
     <div class="card">
@@ -26,18 +28,15 @@
       <div class="copy"><input id="tklink" readonly><button class="btn" id="copy2">Copy</button></div>
     </div>
 
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="flex:1">Sign-in and sign-out log</h2>
+      <input id="day" type="date" style="width:auto"><button class="btn alt sm" id="expLog">Export for payroll</button></div>
+    <div class="card scroll" id="log"></div>
+
     <h2>Timekeepers</h2>
     <div class="card scroll" id="tks"></div>
 
     <h2>Workers waiting for your approval</h2>
     <div class="card scroll" id="pending"></div>
-
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="flex:1">Sign-in and sign-out log</h2>
-      <input id="day" type="date" style="width:auto"><button class="btn alt sm" id="expLog">Export</button></div>
-    <div class="card scroll" id="log"></div>
-
-    <h2>Approved workers</h2>
-    <div class="card scroll" id="workers"></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>

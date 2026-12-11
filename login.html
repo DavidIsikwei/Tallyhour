@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<!-- LOGIN / ADMIN SIGN-UP (HR, admins and timekeepers sign in here) -->
 <div id="login">
   <div class="card">
     <h1 id="title">Welcome back</h1>
@@ -16,16 +15,19 @@
     <div id="notice" class="notice hide" role="status"></div>
     <div class="role" id="modes">
       <button id="m1" aria-pressed="true">Sign in</button>
-      <button id="m2" aria-pressed="false">Register as admin</button>
+      <button id="m2" aria-pressed="false">Register</button>
     </div>
 
-    <!-- Only shown when registering as an admin -->
+    <!-- shown when registering as admin or timekeeper -->
     <div id="extra" class="hide">
-      <label for="fn">Your full name</label><input id="fn" autocomplete="name">
+      <label for="fn">Full name</label><input id="fn" autocomplete="name">
+      <label for="st">Staff number</label><input id="st">
+      <label for="ps">Position</label><input id="ps">
+      <label for="dp">Department</label><input id="dp">
+      <label for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel">
       <div id="siteFields">
-        <label for="sn">Site name</label><input id="sn" placeholder="e.g. Lekki Site">
-        <label for="sl">Site location</label><input id="sl" placeholder="e.g. Lagos">
-        <label for="pj">Project</label><input id="pj" placeholder="e.g. Estate Road Project">
+        <label for="pj">Project you are in charge of</label><input id="pj" placeholder="e.g. Estate Road Project">
+        <label for="sn">Work site (where the workers work)</label><input id="sn" placeholder="e.g. Lekki">
       </div>
     </div>
 

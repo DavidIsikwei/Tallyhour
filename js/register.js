@@ -9,7 +9,7 @@ let face = null, camOn = false;
 (async () => {
   const { data } = code ? await db.rpc("site_by_code", { code }) : { data: null };
   if (!data || !data.length) { $("site").textContent = "This registration link is not valid."; return; }
-  $("site").textContent = "Site: " + data[0].name + (data[0].location ? " – " + data[0].location : "");
+  $("site").textContent = "Work site: " + data[0].name;
   $("form").classList.remove("hide");
 })();
 
@@ -35,12 +35,13 @@ $("cap").onclick = async () => {
 };
 
 $("go").onclick = async () => {
-  if (!$("fn").value.trim() || !$("ph").value.trim()) { toast("Enter your name and phone number"); return; }
+  const v = (id) => $(id).value.trim();
+  if (!v("fn") || !v("st") || !v("ps") || !v("dp") || !v("ph")) { toast("Please fill in every field, including the staff number"); return; }
   if (!face) { toast("Capture your face first"); return; }
   if (!$("ok").checked) { toast("Please tick the agreement box"); return; }
   $("go").disabled = true;
   const { error } = await db.rpc("register_worker", {
-    code, p_name: $("fn").value.trim(), p_phone: $("ph").value.trim(), p_position: $("ps").value.trim(),
+    code, p_name: v("fn"), p_staff: v("st"), p_phone: v("ph"), p_position: v("ps"), p_department: v("dp"),
     p_descriptor: face.descriptor, p_photo: face.photo
   });
   if (error) { $("go").disabled = false; toast(error.message); return; }

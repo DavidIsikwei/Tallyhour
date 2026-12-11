@@ -11,45 +11,68 @@
 <div class="top"><span class="lg">Tallyhour HR</span><span class="sp"></span><span class="mut" id="who"></span><button class="btn alt sm" id="out">Sign out</button></div>
 
 <div class="page">
-  <div class="tabs" role="tablist" id="tabs">
+  <div class="tabs" id="tabs">
     <button data-tab="ov" aria-selected="true">Overview</button>
-    <button data-tab="pr" aria-selected="false">Projects and sites</button>
+    <button data-tab="pr" aria-selected="false">Projects</button>
+    <button data-tab="at" aria-selected="false">Attendance and payroll</button>
     <button data-tab="an" aria-selected="false">Analytics</button>
   </div>
 
-  <!-- TAB 1: OVERVIEW -->
+  <!-- OVERVIEW -->
   <section id="t-ov">
     <div class="grid" id="stats"></div>
     <h2>Admins waiting for approval</h2>
     <div class="card scroll" id="pending"></div>
-    <h2>Projects at a glance</h2>
+    <h2>Today by project</h2>
     <div class="card scroll" id="glance"></div>
   </section>
 
-  <!-- TAB 2: PROJECTS AND SITES (grouped by project) -->
+  <!-- PROJECTS: pick a project card, then see its admins, workers and attendance -->
   <section id="t-pr" class="hide">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="flex:1;margin-top:0">Projects and sites</h2><button class="btn alt sm" id="expSites">Export overview</button></div>
-    <p class="mut" style="margin-top:0">Click a site to see its workers and sign-ins. Use “Change project” to move a site to another project.</p>
-    <div id="groups"></div>
-    <div id="detail"></div>
+    <div id="plist">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="flex:1;margin-top:0">Your projects</h2></div>
+      <p class="mut" style="margin-top:0">Tap a project to see the admins in charge, their workers and who signed in and out.</p>
+      <div class="pgrid" id="cards"></div>
+    </div>
+    <div id="pview" class="hide"></div>
   </section>
 
-  <!-- TAB 3: ANALYTICS -->
+  <!-- ATTENDANCE AND PAYROLL -->
+  <section id="t-at" class="hide">
+    <div class="card">
+      <div class="filters">
+        <div><label for="af">From</label><input id="af" type="date"></div>
+        <div><label for="atd">To</label><input id="atd" type="date"></div>
+        <div><label for="ap">Project</label><select id="ap"><option value="">All projects</option></select></div>
+        <div><label for="aa">Admin</label><select id="aa"><option value="">All admins</option></select></div>
+      </div>
+      <div class="qbtn" style="margin-top:14px">
+        <button class="btn" id="arun">Show attendance</button>
+        <button class="btn alt" id="aexp">Export for payroll</button>
+        <button class="btn alt sm" data-range="week">Last 7 days</button>
+        <button class="btn alt sm" data-range="month">This month</button>
+        <button class="btn alt sm" data-range="last">Last month</button>
+      </div>
+    </div>
+    <div class="sum" id="asum"></div>
+    <div class="card scroll" id="atable"><div class="empty">Choose the dates and tap “Show attendance”.</div></div>
+  </section>
+
+  <!-- ANALYTICS -->
   <section id="t-an" class="hide">
     <div class="card"><div class="filters">
       <div><label for="rf">From</label><input id="rf" type="date"></div>
       <div><label for="rt">To</label><input id="rt" type="date"></div>
       <div><label for="rp">Project</label><select id="rp"><option value="">All projects</option></select></div>
       <button class="btn" id="run">Update charts</button>
-      <button class="btn alt" id="expRep">Export</button>
     </div></div>
     <div class="charts">
-      <div class="chartbox"><h3>Sign-ins per site</h3><div class="cv"><canvas id="c1"></canvas></div></div>
-      <div class="chartbox"><h3>Hours worked per site</h3><div class="cv"><canvas id="c2"></canvas></div></div>
+      <div class="chartbox"><h3>Sign-ins per project</h3><div class="cv"><canvas id="c1"></canvas></div></div>
+      <div class="chartbox"><h3>Regular and overtime hours per project</h3><div class="cv"><canvas id="c2"></canvas></div></div>
       <div class="chartbox"><h3>Sign-ins per day</h3><div class="cv"><canvas id="c3"></canvas></div></div>
-      <div class="chartbox"><h3>Hours by project</h3><div class="cv"><canvas id="c4"></canvas></div></div>
+      <div class="chartbox"><h3>Overtime hours by project</h3><div class="cv"><canvas id="c4"></canvas></div></div>
     </div>
-    <h2>Summary by site</h2>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="flex:1">Summary by admin</h2><button class="btn alt sm" id="expRep">Export</button></div>
     <div class="card scroll" id="rep"></div>
   </section>
 </div>
